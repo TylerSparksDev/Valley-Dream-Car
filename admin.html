@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valley Dream Car - Admin Console</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300;400;500;600;700&family=Kaushan+Script&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Isolated Stylesheet -->
+  <link rel="stylesheet" href="admin-styles.css?v=5.0">
+</head>
+<body class="admin-body admin-state-locked">
+
+  <!-- Password Security Gate overlay -->
+  <div class="admin-login-overlay" id="admin-login-overlay">
+    <div class="admin-login-card">
+      <div class="login-icon-wrapper">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      </div>
+      <h2 class="login-title">Enter Admin Console</h2>
+      <p class="login-subtitle">Provide passcode to access Valley Dream Car dashboard.</p>
+      
+      <form class="login-form" id="admin-login-form">
+        <div class="login-input-group">
+          <label for="admin-password-input">Security Passcode</label>
+          <input type="password" id="admin-password-input" class="login-input" placeholder="••••••••" required autofocus autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary w-full-btn" style="margin-top: 10px;">Unlock Console</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rebuilt Sidebar-driven Layout -->
+  <div class="admin-layout" id="admin-layout-wrapper">
+    
+    <!-- Sidebar Navigation Menu -->
+    <aside class="admin-sidebar" id="admin-sidebar-menu" aria-label="Admin Navigation">
+      <div class="sidebar-brand">
+        <a href="index.html" class="logo">
+          <img src="images/logo.png" alt="Valley Dream Car Logo" class="header-logo-img">
+        </a>
+        <div class="sidebar-panel-tag">Control Panel</div>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin Navigation Links">
+        <a href="#" class="admin-nav-item active" data-admin-tab="overview">Overview</a>
+        <a href="#" class="admin-nav-item" data-admin-tab="events">Events</a>
+        <a href="#" class="admin-nav-item" data-admin-tab="announcements">News</a>
+        <a href="#" class="admin-nav-item" data-admin-tab="garage">
+          <span>Garage</span>
+          <span class="badge-pending-counter" id="sidebar-pending-badge" style="display: none;">0</span>
+        </a>
+        <a href="#" class="admin-nav-item" data-admin-tab="sponsors">Sponsors</a>
+        <a href="#" class="admin-nav-item" data-admin-tab="gallery">Gallery</a>
+        <a href="#" class="admin-nav-item" data-admin-tab="customizer">Customizer</a>
+        <a href="#" class="admin-nav-item" data-admin-tab="backups">Backups</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-user-info">
+          <div class="admin-avatar">VDC</div>
+          <span class="admin-username">Administrator</span>
+        </div>
+        <button class="btn btn-sidebar-logout" id="sidebar-logout-btn" style="width: 100%; margin-top: 12px;">Lock Console</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="admin-content">
+      
+      <header class="admin-page-header">
+        <h1 class="section-title">VDC Control <span class="text-glow-yellow">Panel</span></h1>
+        <p class="section-subtitle">Modify events, approve member rides, adjust portal customizer elements.</p>
+      </header>
+
+      <div class="admin-main-scrollable">
+        
+        <!-- PANEL 1: OVERVIEW & TRAFFIC ANALYTICS -->
+        <div class="admin-tab-content active" id="admin-tab-overview">
+          <section class="admin-stats-grid" aria-label="Console Metrics">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg></div>
+              <div class="admin-stat-info"><span class="admin-stat-num" id="stat-total-visits">0</span><span class="admin-stat-label">Total Views</span></div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon" style="background: rgba(0, 245, 255, 0.1); color: var(--accent-cyan);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+              <div class="admin-stat-info"><span class="admin-stat-num" id="stat-unique-visitors">0</span><span class="admin-stat-label">Unique Sessions</span></div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon" style="background: rgba(255, 158, 0, 0.1); color: var(--accent-yellow);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M12 2L2 7l10 5 10-5-10-5z"></path></svg></div>
+              <div class="admin-stat-info"><span class="admin-stat-num" id="stat-total-cars">0</span><span class="admin-stat-label">Garage Builds</span></div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon" style="background: rgba(255, 62, 62, 0.1); color: #ff3e3e;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
+              <div class="admin-stat-info"><span class="admin-stat-num" id="stat-pending-count">0</span><span class="admin-stat-label">Pending Queue</span></div>
+            </div>
+          </section>
+
+          <div class="admin-panel-split">
+            <!-- Left side stats charts -->
+            <div style="display: flex; flex-direction: column; gap: 32px; min-width: 0;">
+              <div class="analytics-chart-panel">
+                <h3 class="chart-title">Weekly Visitor Traffic</h3>
+                <div class="traffic-chart" id="traffic-chart-container">
+                  <!-- JS Weekly Traffic Column bars -->
+                </div>
+                <div class="chart-legend">
+                  <div class="legend-item"><span class="legend-color cyan"></span><span>Unique Sessions</span></div>
+                  <div class="legend-item"><span class="legend-color orange"></span><span>Pageviews</span></div>
+                </div>
+              </div>
+              
+              <div class="analytics-chart-panel">
+                <h3 class="chart-title">Pageview Distribution</h3>
+                <div class="bar-chart-container" id="pageviews-chart-container">
+                  <!-- JS generated css chart rows -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right side real-time logs -->
+            <div style="display: flex; flex-direction: column; gap: 32px; min-width: 0;">
+              <div class="admin-card">
+                <h2 class="admin-card-title">Live Visits Feed Log</h2>
+                <div class="admin-table-wrapper" style="border: none;">
+                  <table class="admin-table" style="min-width: 100%;">
+                    <thead>
+                      <tr>
+                        <th style="padding: 10px 8px;">Timestamp</th>
+                        <th style="padding: 10px 8px;">Page Path</th>
+                        <th style="padding: 10px 8px;">Session</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-visits-log-tbody" style="font-size: 0.8rem;">
+                      <!-- Real-time visits database log rows -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              
+              <div class="admin-card">
+                <h2 class="admin-card-title">Activity Timeline Log</h2>
+                <div class="log-list" id="recent-changes-log-list">
+                  <!-- Log feed lines -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: EVENTS DATABASES -->
+        <div class="admin-tab-content" id="admin-tab-events">
+          <div class="admin-panel-split" style="grid-template-columns: 1.12fr 1.88fr;">
+            <div class="admin-card">
+              <h2 class="admin-card-title" id="admin-event-form-title">Publish A New Event</h2>
+              <form class="admin-form" id="admin-event-form">
+                <div class="form-group">
+                  <label>Event Title</label>
+                  <input type="text" id="admin-event-title" required placeholder="e.g. McHenry Cars & Coffee">
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label>Category</label>
+                    <select id="admin-event-category" class="admin-select" required>
+                      <option value="meet">Meet (General / JDM / Euro)</option>
+                      <option value="show">Show (Judged / Competitions)</option>
+                      <option value="cruise">Cruise (Slow roll run)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Event Date</label>
+                    <input type="date" id="admin-event-date" required>
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label>Time Schedule</label>
+                    <input type="text" id="admin-event-time" required placeholder="e.g. 6:00 PM - 10:00 PM">
+                  </div>
+                  <div class="form-group">
+                    <label>Roll-In Time (VIP / Cars)</label>
+                    <input type="text" id="admin-event-rollin" placeholder="e.g. 4:30 PM">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Venue Address</label>
+                  <input type="text" id="admin-event-location" required placeholder="e.g. McHenry Bowl, Modesto, CA">
+                </div>
+                <div class="form-group">
+                  <label>Google Maps Link (Optional)</label>
+                  <input type="url" id="admin-event-maps" placeholder="https://maps.google.com/...">
+                </div>
+                <div class="form-group">
+                  <label>Charity Supported</label>
+                  <input type="text" id="admin-event-charity" placeholder="e.g. Valley Children's Hospital">
+                </div>
+                <div class="form-group">
+                  <label>Event Description</label>
+                  <textarea id="admin-event-desc" class="admin-textarea" required placeholder="Outline event highlights, parking roll-in specifications, and guidelines..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Upload Flyer Image</label>
+                  <input type="file" id="admin-event-flyer" accept="image/*" style="cursor: pointer;">
+                  <img src="" id="admin-event-flyer-preview" style="max-width: 100%; height: 120px; object-fit: cover; margin-top: 10px; border-radius: 4px; display: none; border: 1px solid var(--border-light)">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+                  <div class="form-group-checkbox" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="admin-event-registration" class="form-checkbox" checked>
+                    <label for="admin-event-registration" style="cursor: pointer;">Enable RSVP Ticket Registrations</label>
+                  </div>
+                  <div class="form-group-checkbox" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="admin-event-featured" class="form-checkbox">
+                    <label for="admin-event-featured" style="cursor: pointer;">Feature on homepage spotlight</label>
+                  </div>
+                  <div class="form-group-checkbox" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="admin-event-archived" class="form-checkbox">
+                    <label for="admin-event-archived" style="cursor: pointer;">Archive Event (Move to past history)</label>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full-btn" style="margin-top: 15px;">Save Event</button>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <h2 class="admin-card-title">Manage Meets Database</h2>
+              <div class="admin-table-wrapper">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Event Details</th>
+                      <th>Location</th>
+                      <th>Flags</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-events-table-body">
+                    <!-- Event Database records -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: NEWS ANNOUNCEMENTS -->
+        <div class="admin-tab-content" id="admin-tab-announcements">
+          <div class="admin-panel-split" style="grid-template-columns: 1.12fr 1.88fr;">
+            <div class="admin-card">
+              <h2 class="admin-card-title" id="admin-announcement-form-title">Publish A News Update</h2>
+              <form class="admin-form" id="admin-announcement-form">
+                <div class="form-group">
+                  <label>Announcement Title</label>
+                  <input type="text" id="admin-ann-title" required placeholder="e.g. Sponsor Spotlight: ceramic coating discount">
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label>Category Type</label>
+                    <select id="admin-ann-type" class="admin-select" required>
+                      <option value="News">News (Articles / recaps)</option>
+                      <option value="Update">Update (Club announcements)</option>
+                      <option value="Sponsor">Sponsor (Partners / deals)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Date Posted</label>
+                    <input type="date" id="admin-ann-date">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Announcement Content</label>
+                  <textarea id="admin-ann-content" class="admin-textarea" required placeholder="Write news article content here..." style="min-height: 200px;"></textarea>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+                  <div class="form-group-checkbox" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="admin-ann-pinned" class="form-checkbox">
+                    <label for="admin-ann-pinned" style="cursor: pointer;">Pin announcement at top of news</label>
+                  </div>
+                  <div class="form-group-checkbox" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="admin-ann-archived" class="form-checkbox">
+                    <label for="admin-ann-archived" style="cursor: pointer;">Archive post (Hide from public view)</label>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full-btn" style="margin-top: 15px;">Publish Update</button>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <h2 class="admin-card-title">Announcements History</h2>
+              <div class="admin-table-wrapper">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>News Details</th>
+                      <th>Content Excerpt</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-announcements-table-body">
+                    <!-- Announcements records -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: GARAGE MODERATION -->
+        <div class="admin-tab-content" id="admin-tab-garage">
+          <div>
+            <h2 class="section-title" style="font-size: 1.4rem; margin-bottom: 20px;">Pending Validation <span class="text-glow-yellow">Queue</span></h2>
+            <div class="pending-grid" id="admin-pending-cars-grid">
+              <!-- Pending cars list -->
+            </div>
+          </div>
+
+          <div style="margin-top: 50px;">
+            <h2 class="section-title" style="font-size: 1.4rem; margin-bottom: 20px;">Approved Members <span class="text-glow-cyan">Showcase</span></h2>
+            <div class="pending-grid" id="admin-approved-cars-grid">
+              <!-- Approved cars list -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 5: SPONSORS -->
+        <div class="admin-tab-content" id="admin-tab-sponsors">
+          <div class="admin-panel-split" style="grid-template-columns: 1.12fr 1.88fr;">
+            <div class="admin-card">
+              <h2 class="admin-card-title" id="admin-sponsor-form-title">Add Sponsor Partnership</h2>
+              <form class="admin-form" id="admin-sponsor-form">
+                <div class="form-group">
+                  <label>Sponsor Business Name</label>
+                  <input type="text" id="admin-spn-name" required placeholder="e.g. Modesto Dyno performance">
+                </div>
+                <div class="form-group">
+                  <label>Website Link</label>
+                  <input type="url" id="admin-spn-web" placeholder="https://example.com/partner">
+                </div>
+                <div class="form-group">
+                  <label>Club Member Discounts</label>
+                  <input type="text" id="admin-spn-discount" placeholder="e.g. 15% off ceramic coatings">
+                </div>
+                <div class="form-group">
+                  <label>Instagram Handle</label>
+                  <input type="text" id="admin-spn-instagram" placeholder="e.g. modesto_performance">
+                </div>
+                <div class="form-group">
+                  <label>Short Description</label>
+                  <textarea id="admin-spn-desc" class="admin-textarea" required placeholder="Describe the business services and relationship with VDC..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Upload Logo</label>
+                  <input type="file" id="admin-sponsor-logo" accept="image/*" style="cursor: pointer;">
+                  <img src="" id="admin-sponsor-logo-preview" style="max-height: 80px; object-fit: contain; margin-top: 10px; border-radius: 4px; display: none; border: 1px solid var(--border-light)">
+                </div>
+
+                <div class="form-group-checkbox" style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+                  <input type="checkbox" id="admin-spn-featured" class="form-checkbox">
+                  <label for="admin-spn-featured" style="cursor: pointer;">Feature on homepage carousel banner</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full-btn" style="margin-top: 15px;">Save Sponsor Partner</button>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <h2 class="admin-card-title">Manage Sponsors (Sort Display Order)</h2>
+              <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 20px; margin-top: -15px;">
+                Use the ▲ and ▼ buttons on sponsor cards to adjust display layout order on the homepage.
+              </p>
+              <div class="sortable-list" id="admin-sponsors-sortable-list">
+                <!-- Sponsor lists sorting -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+        <!-- PANEL 7: PHOTO GALLERY -->
+        <div class="admin-tab-content" id="admin-tab-gallery">
+          <div class="admin-panel-split" style="grid-template-columns: 1.12fr 1.88fr;">
+            <div class="admin-card">
+              <h2 class="admin-card-title">Bulk Photo Upload Center</h2>
+              
+              <form class="admin-form" id="admin-gallery-upload-form">
+                <div class="upload-zone" id="admin-upload-zone">
+                  <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <div class="upload-text">Drag and drop images here or click to select files</div>
+                  <input type="file" id="admin-gallery-bulk-files" accept="image/*" multiple style="display: none;">
+                </div>
+
+                <div class="upload-thumbnails-grid" id="admin-upload-thumbnails-preview">
+                  <!-- Selected image thumbnail previews -->
+                </div>
+
+                <div class="form-group" style="margin-top: 16px;">
+                  <label>Tag by Event Name</label>
+                  <input type="text" id="admin-gallery-tag-event" placeholder="e.g. Graffiti USA Museum Meet" required>
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                  <label>Tag by Vehicle (Optional)</label>
+                  <input type="text" id="admin-gallery-tag-vehicle" placeholder="e.g. Nissan Skyline GT-R R34">
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                  <label>Photo Caption / Title</label>
+                  <input type="text" id="admin-gallery-caption" placeholder="e.g. Skyline drafting blue-art show display">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full-btn" style="margin-top: 15px;">Commit Bulk Upload</button>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <h2 class="admin-card-title">Manage Photo Stream</h2>
+              <div class="upload-thumbnails-grid" id="admin-gallery-grid" style="grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 16px;">
+                <!-- Gallery grid items -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 8: HOME CONFIGURATOR -->
+        <div class="admin-tab-content" id="admin-tab-customizer">
+          <form class="admin-form" id="admin-customizer-form">
+            <div class="customizer-row">
+              <div class="admin-card">
+                <h2 class="admin-card-title">Portal Customizer Variables</h2>
+                
+                <div class="form-group">
+                  <label>Mission Statement & Values</label>
+                  <textarea id="custom-mission" class="admin-textarea" style="min-height: 120px;"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                  <label>Logo Script Branding Text</label>
+                  <input type="text" id="custom-logo-text">
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                  <label>Contact Email Address</label>
+                  <input type="email" id="custom-email">
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                  <label>Discord Invite URL</label>
+                  <input type="url" id="custom-discord">
+                </div>
+
+                <div class="form-group" style="margin-top: 12px;">
+                  <label>Instagram Page Link</label>
+                  <input type="text" id="custom-instagram">
+                </div>
+
+                <div style="border-top: 1px solid var(--border-light); padding-top: 20px; margin-top: 20px;">
+                  <h3 class="font-heading" style="font-size: 0.9rem; text-transform: uppercase; color: var(--accent-orange); margin-bottom: 12px;">Alert Banner</h3>
+                  <div class="form-group">
+                    <label>Alert Message Text</label>
+                    <input type="text" id="custom-banner-text" placeholder="🚨 Announcements details...">
+                  </div>
+                  <div class="form-group-checkbox" style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+                    <input type="checkbox" id="custom-banner-enabled" class="form-checkbox">
+                    <label for="custom-banner-enabled" style="cursor: pointer;">Enable Alert Banner on home top-bar</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-card" style="display: flex; flex-direction: column; gap: 24px;">
+                <div>
+                  <h2 class="admin-card-title">Homepage Event Countdown</h2>
+                  <div class="form-group">
+                    <label>Countdown Label Text</label>
+                    <input type="text" id="custom-countdown-label" placeholder="e.g. McHenry bowl cruise night">
+                  </div>
+                  <div class="form-group" style="margin-top: 12px;">
+                    <label>Target Date-Time</label>
+                    <input type="datetime-local" id="custom-countdown-date">
+                  </div>
+                  <div class="form-group-checkbox" style="display: flex; align-items: center; gap: 8px; margin-top: 12px;">
+                    <input type="checkbox" id="custom-countdown-enabled" class="form-checkbox">
+                    <label for="custom-countdown-enabled" style="cursor: pointer;">Display countdown card widget on homepage</label>
+                  </div>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-light); padding-top: 20px;">
+                  <h2 class="admin-card-title" style="border: none; padding: 0; margin-bottom: 15px;">Website Color Theme</h2>
+                  
+                  <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div class="color-input-wrapper">
+                      <input type="color" id="custom-color-accent-orange" class="color-picker">
+                      <div>
+                        <label style="display: block; font-size: 0.8rem; font-family: var(--font-heading); text-transform: uppercase;">Accent Primary (GAUGES / GLOW)</label>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary);">Default Orange: #ff6000</span>
+                      </div>
+                    </div>
+
+                    <div class="color-input-wrapper">
+                      <input type="color" id="custom-color-accent-cyan" class="color-picker">
+                      <div>
+                        <label style="display: block; font-size: 0.8rem; font-family: var(--font-heading); text-transform: uppercase;">Accent Secondary (MEETS TAGS / SHADOWS)</label>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary);">Default Cyan: #00f5ff</span>
+                      </div>
+                    </div>
+
+                    <div class="color-input-wrapper">
+                      <input type="color" id="custom-color-bg-primary" class="color-picker">
+                      <div>
+                        <label style="display: block; font-size: 0.8rem; font-family: var(--font-heading); text-transform: uppercase;">Backdrop Core Color</label>
+                        <span style="font-size: 0.75rem; color: var(--text-secondary);">Default Dark Garage: #0a0b0e</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 20px;">
+                    <span style="display: block; font-size: 0.75rem; font-family: var(--font-heading); color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">Theme Preset Styles:</span>
+                    <div class="color-presets">
+                      <button class="btn btn-card color-preset-btn" data-orange="#ff6000" data-cyan="#00f5ff" style="padding: 6px 12px; font-size: 0.75rem;">Default Neon</button>
+                      <button class="btn btn-card color-preset-btn" data-orange="#ff3e3e" data-cyan="#bd00ff" style="padding: 6px 12px; font-size: 0.75rem; border-color: #ff3e3e; color: #ff3e3e;">Rogue Purple</button>
+                      <button class="btn btn-card color-preset-btn" data-orange="#ffea00" data-cyan="#00ff66" style="padding: 6px 12px; font-size: 0.75rem; border-color: #ffea00; color: #ffea00;">Acid Gauge</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-light); padding-top: 20px;">
+                  <h2 class="admin-card-title" style="border: none; padding: 0; margin-bottom: 15px;">Homepage Layout Sections</h2>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.85rem;">
+                    <div style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" id="toggle-sec-hero" checked> <label for="toggle-sec-hero">Hero Header</label></div>
+                    <div style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" id="toggle-sec-countdown" checked> <label for="toggle-sec-countdown">Countdown</label></div>
+                    <div style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" id="toggle-sec-events" checked> <label for="toggle-sec-events">Events Grid</label></div>
+                    <div style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" id="toggle-sec-announcements" checked> <label for="toggle-sec-announcements">News Feed</label></div>
+                    <div style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" id="toggle-sec-garage" checked> <label for="toggle-sec-garage">Garage Grid</label></div>
+                    <div style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" id="toggle-sec-sponsors" checked> <label for="toggle-sec-sponsors">Sponsors Banner</label></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+              <button type="submit" class="btn btn-primary" style="padding: 16px 40px; font-size: 1.1rem; box-shadow: var(--shadow-neon-orange)">Save Homepage Customizer Layout</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- PANEL 9: BACKUPS -->
+        <div class="admin-tab-content" id="admin-tab-backups">
+          <div class="admin-card">
+            <h2 class="admin-card-title">Backups & Database Maintenance</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: -15px; margin-bottom: 30px;">
+              Export all local content into a single portable backup file, or restore.
+            </p>
+
+            <div class="backup-panel">
+              <div class="backup-card">
+                <h3 class="font-heading" style="font-size: 1.1rem; color: var(--accent-orange);">Database Exporter</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                  Downloads a JSON text copy of your entire local VDC database state. Keep this file to restore later.
+                </p>
+                <button class="btn btn-primary w-full-btn" id="admin-backup-export-btn" style="margin-top: 15px;">Export JSON Backup</button>
+              </div>
+
+              <div class="backup-card">
+                <h3 class="font-heading" style="font-size: 1.1rem; color: var(--accent-cyan);">Database Importer</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                  Select a previously exported VDC JSON backup file to overwrite your current local database contents.
+                </p>
+                <input type="file" id="admin-backup-import-file" accept="application/json" style="display: none;">
+                <button class="btn btn-secondary w-full-btn" onclick="document.getElementById('admin-backup-import-file').click()" style="margin-top: 15px;">Import / Restore JSON Backup</button>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-light); padding-top: 30px; margin-top: 40px; text-align: center;">
+              <h3 class="font-heading" style="font-size: 1.1rem; color: #ff3e3e; text-transform: uppercase;">Recovery / Hard Reset</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); max-width: 500px; margin: 8px auto 20px; line-height: 1.5;">
+                Completely wipes the current database state from browser storage and restores the default seeded demo datasets.
+              </p>
+              <button class="btn btn-deny" id="admin-db-reset-btn" style="padding: 12px 30px;">Wipe & Restore Seed Defaults</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript files -->
+  <script src="db.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

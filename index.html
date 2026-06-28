@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ValleyDreamCar | Central Valley Automotive Community & Events</title>
+  <meta name="description" content="ValleyDreamCar (VDC) is the premier car culture club of California's Central Valley. Join our family-friendly meets, explore members' custom builds, and shop streetwear apparel.">
+  
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300;400;500;600;700&family=Kaushan+Script&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Alert Banner -->
+  <div id="announcement-banner-container" class="top-announcement-banner" style="display: none;">
+    <span class="banner-text">🚨 Upcoming Event Banner</span>
+    <a href="#events" class="footer-nav-link" data-tab="events">RSVP NOW &rarr;</a>
+  </div>
+
+  <!-- Custom Cursor Accent (Visual Polish) -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-glow" id="custom-cursor-glow"></div>
+
+  <!-- Main Header Navigation -->
+  <header class="main-header" id="main-header">
+    <div class="header-container">
+      <a href="#" class="logo" id="logo-link">
+        <img src="images/logo.png" alt="Valley Dream Car Logo" class="header-logo-img">
+      </a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#hero" class="nav-link active" data-tab="home">Home</a>
+        <a href="#events" class="nav-link" data-tab="events">Events</a>
+        <a href="#garage" class="nav-link" data-tab="garage">Garage</a>
+        <a href="#announcements" class="nav-link" data-tab="announcements">News</a>
+        <a href="#gallery" class="nav-link" data-tab="gallery">Gallery</a>
+        <a href="#sponsors" class="nav-link" data-tab="sponsors">Sponsors</a>
+        <a href="#about" class="nav-link" data-tab="about">About</a>
+        <a href="#contact" class="nav-link" data-tab="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle Navigation Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Public Site Sections -->
+  <main>
+    
+    <!-- 1. HERO SECTION (Visible on Home) -->
+    <section class="hero-section active" id="hero">
+      <div class="hero-background-overlay"></div>
+      <div class="hero-content-container">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">Inclusive. Family-Friendly. 209 Born.</span>
+        </div>
+        <h1 class="hero-title">VALLEY <span class="text-glow-yellow">DREAMCAR</span></h1>
+        <p class="hero-subtitle">The heartbeat of California's Central Valley car culture.</p>
+        <div class="hero-actions">
+          <a href="#events" class="btn btn-primary footer-nav-link" data-tab="events">
+            <span>Explore Meets</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-arrow"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="https://discord.gg/NwzWMrfEaR" target="_blank" rel="noopener" class="btn btn-secondary discord-link-btn">Join Discord</a>
+        </div>
+      </div>
+      
+      <!-- Quick Cruising Stat Bar -->
+      <div class="hero-stat-bar">
+        <div class="stat-item">
+          <span class="stat-number">2015</span>
+          <span class="stat-label">Est. Modesto, CA</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="stat-events-count">0</span>
+          <span class="stat-label">Events Hosted</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1b. HOME FEATURED ADDITIONS (Visible on Home alongside Hero) -->
+    <section class="section-container active" id="home-featured-section" style="padding-top: 40px;">
+      
+      <!-- Event Countdown widget -->
+      <div class="home-countdown-card" id="event-countdown-container" style="display: none;">
+        <h3 class="font-heading" style="text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; color: var(--text-secondary);" id="countdown-event-label">Next Major Event</h3>
+        <div class="countdown-grid">
+          <div class="countdown-box"><div class="countdown-num" id="countdown-days">00</div><div class="countdown-lbl">Days</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="countdown-hours">00</div><div class="countdown-lbl">Hours</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="countdown-minutes">00</div><div class="countdown-lbl">Mins</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="countdown-seconds">00</div><div class="countdown-lbl">Secs</div></div>
+        </div>
+      </div>
+
+      <div class="home-featured-grid">
+        
+        <!-- Left: Member Build Spotlight & Mission -->
+        <div style="display: flex; flex-direction: column; gap: 32px;">
+          <div>
+            <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 20px;">Featured <span class="text-glow-yellow">Build</span></h2>
+            <div id="featured-car-spotlight-container">
+              <!-- Dynamically populated spotlight build card -->
+            </div>
+          </div>
+
+          <div class="home-panel-card">
+            <h3 class="home-panel-card-title">Our Mission</h3>
+            <p class="mission-statement-text" style="color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem;">
+              Valley Dream Car is a Central Valley automotive community. We organize family-friendly events and cruise nights, raise funds for charity foundations, and welcome enthusiasts of all makes and models. We strictly oppose sideshows, street takeovers, or reckless driving. Community comes first.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Latest Updates & Sponsors list -->
+        <div class="home-panel-column">
+          <div class="home-panel-card">
+            <h3 class="home-panel-card-title">Latest Announcement</h3>
+            <div id="home-latest-announcement-container">
+              <!-- Dynamically populated news excerpt card -->
+            </div>
+            <a href="#announcements" class="footer-nav-link" data-tab="announcements" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-orange); font-weight: bold;">View All Updates &rarr;</a>
+          </div>
+
+          <div class="home-panel-card">
+            <h3 class="home-panel-card-title">Official Partners</h3>
+            <div id="sponsors-carousel-container" class="sponsors-logo-carousel">
+              <!-- Dynamically populated logos list -->
+            </div>
+            <a href="#sponsors" class="footer-nav-link" data-tab="sponsors" style="display: inline-block; margin-top: 20px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-orange); font-weight: bold; text-align: center; width: 100%;">View All Sponsors & discounts &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. EVENTS TAB -->
+    <section class="events-section section-container" id="events">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Meets & <span class="text-glow-cyan">Events</span></h2>
+          <p class="section-subtitle">Catch us in the streets and at local heritage venues. Reserve your parking slot.</p>
+        </div>
+        <div class="header-control-group" style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <div class="filter-controls" id="event-view-modes">
+            <button class="filter-btn active" data-view="card">Grid View</button>
+            <button class="filter-btn" data-view="calendar">Calendar Grid</button>
+          </div>
+          <div class="filter-controls" id="event-filters">
+            <button class="filter-btn active" data-filter="all">All Category</button>
+            <button class="filter-btn" data-filter="meet">Meets</button>
+            <button class="filter-btn" data-filter="show">Shows</button>
+            <button class="filter-btn" data-filter="cruise">Cruises</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="events-views-container">
+        <!-- GRID VIEW (Default) -->
+        <div class="events-grid" id="events-grid-container">
+          <!-- Dynamically populated cards -->
+        </div>
+
+        <!-- CALENDAR VIEW -->
+        <div class="calendar-layout-container" id="events-calendar-container" style="display: none;">
+          <div class="calendar-widget">
+            <div class="calendar-control-header">
+              <h3 class="calendar-month-year" id="calendar-month-year-label">July 2026</h3>
+              <div class="calendar-nav-buttons">
+                <button class="calendar-nav-btn" id="calendar-prev-month-btn" aria-label="Previous Month">&lt;</button>
+                <button class="calendar-nav-btn" id="calendar-next-month-btn" aria-label="Next Month">&gt;</button>
+              </div>
+            </div>
+            <div class="calendar-weekdays-grid">
+              <span class="calendar-weekday">Sun</span>
+              <span class="calendar-weekday">Mon</span>
+              <span class="calendar-weekday">Tue</span>
+              <span class="calendar-weekday">Wed</span>
+              <span class="calendar-weekday">Thu</span>
+              <span class="calendar-weekday">Fri</span>
+              <span class="calendar-weekday">Sat</span>
+            </div>
+            <div class="calendar-days-grid" id="calendar-days-grid-container">
+              <!-- Dynamically populated day cells -->
+            </div>
+          </div>
+
+          <div class="calendar-events-detail-panel" id="calendar-events-panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Scheduled Events</h3>
+              <p class="panel-date-sub" id="calendar-selected-date-label">Select a date to view meets</p>
+            </div>
+            <div class="panel-events-list" id="calendar-panel-events-list">
+              <!-- Dynamically populated date summaries -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMMUNITY GARAGE TAB -->
+    <section class="members-section section-container" id="garage">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Community <span class="text-glow-yellow">Garage</span></h2>
+          <p class="section-subtitle">Search custom builds representing the heart of Valley car culture. Add your ride below!</p>
+        </div>
+        <div class="header-control-group" style="display: flex; gap: 16px; flex-wrap: wrap; width: 100%; justify-content: space-between; align-items: center; margin-top: 15px;">
+          <!-- Garage Search bar input -->
+          <div style="position: relative; width: 100%; max-width: 380px;">
+            <input type="text" id="garage-search-input" placeholder="Search by make, model, owner name, color..." style="width: 100%; padding: 12px 16px; border-radius: 4px; border: 1px solid var(--border-light); background: var(--bg-secondary); color: var(--text-primary); outline: none;">
+          </div>
+          <!-- Category filters -->
+          <div class="filter-controls" id="car-filters">
+            <button class="filter-btn active" data-filter="all">All Styles</button>
+            <button class="filter-btn" data-filter="jdm">JDM</button>
+            <button class="filter-btn" data-filter="classic">Classic</button>
+            <button class="filter-btn" data-filter="muscle">Muscle</button>
+            <button class="filter-btn" data-filter="euro">Euro</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Approved Member Cars grid -->
+      <div class="members-grid" id="cars-grid-container">
+        <!-- Dynamically populated cards -->
+      </div>
+
+      <!-- Submit Ride Form -->
+      <div class="garage-submission-card">
+        <h2 class="section-title" style="font-size: 1.6rem; text-align: center; margin-bottom: 8px;">SUBMIT <span class="text-glow-yellow">YOUR RIDE</span></h2>
+        <p style="color: var(--text-secondary); text-align: center; max-width: 500px; margin: 0 auto 30px; font-size: 0.9rem;">
+          Want your vehicle build featured in the VDC online showcase? Submit details for review.
+        </p>
+
+        <form class="admin-form" id="garage-submit-ride-form" style="max-width: 680px; margin: 0 auto;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="submit-owner-name" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Full Name</label>
+              <input type="text" id="submit-owner-name" required placeholder="e.g. John Doe" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none;">
+            </div>
+            <div class="form-group">
+              <label for="submit-instagram" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Instagram Handle</label>
+              <input type="text" id="submit-instagram" required placeholder="e.g. john_builds" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none;">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 16px; margin-top: 16px;">
+            <div class="form-group">
+              <label for="submit-year" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Year</label>
+              <input type="number" id="submit-year" required placeholder="1999" min="1900" max="2030" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none;">
+            </div>
+            <div class="form-group">
+              <label for="submit-make" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Make</label>
+              <input type="text" id="submit-make" required placeholder="e.g. Toyota" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none;">
+            </div>
+            <div class="form-group">
+              <label for="submit-model" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Model</label>
+              <input type="text" id="submit-model" required placeholder="e.g. Supra" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none;">
+            </div>
+          </div>
+
+          <div class="form-row-2" style="margin-top: 16px;">
+            <div class="form-group">
+              <label for="submit-nickname" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Build Nickname</label>
+              <input type="text" id="submit-nickname" placeholder="e.g. Silver Bullet" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none;">
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="submit-status" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Build Status</label>
+                <select id="submit-status" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none; cursor: pointer;">
+                  <option value="Active">Active</option>
+                  <option value="Under Construction">Under Construction</option>
+                  <option value="Sold">Sold</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="submit-category" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Vehicle Style</label>
+                <select id="submit-category" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none; cursor: pointer;">
+                  <option value="jdm">JDM / Import</option>
+                  <option value="classic">Classic / Retro</option>
+                  <option value="muscle">American Muscle</option>
+                  <option value="euro">Euro Spec</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 16px;">
+            <label for="submit-desc" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Build Description</label>
+            <textarea id="submit-desc" required placeholder="Describe the overall direction and styling of your build..." style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; min-height: 100px; outline: none; resize: vertical;"></textarea>
+          </div>
+
+          <div class="form-group" style="margin-top: 16px;">
+            <label for="submit-mods" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Modifications List (One item per line)</label>
+            <textarea id="submit-mods" placeholder="e.g. Ohlins Coilovers&#10;Volk TE37 Wheels&#10;Custom Titanium Exhaust" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; min-height: 120px; outline: none; resize: vertical;"></textarea>
+          </div>
+
+          <div class="form-group" style="margin-top: 16px;">
+            <label for="submit-ride-photo" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Upload Image (High Resolution)</label>
+            <input type="file" id="submit-ride-photo" accept="image/*" required style="width: 100%; padding: 10px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-secondary); border-radius: 4px; cursor: pointer;">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full-btn" style="margin-top: 24px;">Submit Ride Application</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. ANNOUNCEMENTS TAB -->
+    <section class="section-container" id="announcements">
+      <div class="section-header centered">
+        <h2 class="section-title">VDC News & <span class="text-glow-yellow">Updates</span></h2>
+        <p class="section-subtitle">Follow event recaps, sponsor collaborations, and general club announcements.</p>
+      </div>
+      
+      <div class="announcements-feed-container" id="announcements-feed-container">
+        <!-- Dynamically populated news posts list -->
+      </div>
+    </section>
+
+    <!-- 5. GALLERY TAB -->
+    <section class="section-container" id="gallery">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Event <span class="text-glow-yellow">Gallery</span></h2>
+          <p class="section-subtitle">Browse through high-resolution photography from past meets. Lightbox enabled.</p>
+        </div>
+        <div class="gallery-tags-filter-bar" id="gallery-tags-filter-bar">
+          <!-- Dynamically populated tag filters -->
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid-container">
+        <!-- Dynamically populated photo thumbnails grid -->
+      </div>
+    </section>
+
+    <!-- 6. SPONSORS TAB -->
+    <section class="section-container" id="sponsors">
+      <div class="section-header centered">
+        <h2 class="section-title">Official Club <span class="text-glow-cyan">Partners</span></h2>
+        <p class="section-subtitle">We partner with local businesses to support our community. Show your RSVP pass to redeem discounts.</p>
+      </div>
+
+      <div class="sponsors-grid" id="sponsors-cards-grid">
+        <!-- Dynamically populated sponsors cards -->
+      </div>
+    </section>
+
+
+
+    <!-- 8. ABOUT TAB -->
+    <section class="section-container" id="about">
+      <div class="section-header centered">
+        <h2 class="section-title">About Valley <span class="text-glow-yellow">Dream Car</span></h2>
+        <p class="section-subtitle">Discover our roots, our values, and the organizers behind the meets.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 48px; margin-top: 20px;">
+        <!-- Left: History & timeline -->
+        <div>
+          <h3 class="font-heading" style="text-transform: uppercase; font-size: 1.2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; color: var(--accent-orange);">Our History</h3>
+          <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; margin-top: 15px;">
+            Founded in 2015 in Modesto, California, Valley Dream Car was born out of a desire to create a safe, unified car enthusiasts organization in the Central Valley. Recognizing a lack of organized, family-friendly cruise venues, VDC began hosting local weekend meets co-hosted with heritage spots.
+          </p>
+          
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <div class="timeline-badge">2015</div>
+              <div class="timeline-content">
+                <h3>VDC Established</h3>
+                <p>Began hosting monthly Meets at local parking facilities with 25 local cars.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-badge">2021</div>
+              <div class="timeline-content">
+                <h3>Charity Focus</h3>
+                <p>Pivoted towards charity work, launching our annual Cruise Toy Drives.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-badge">2026</div>
+              <div class="timeline-content">
+                <h3>VDC Network</h3>
+                <p>Expanded to over 1,200 active Central Valley members across JDM, Muscle, Classic styles.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Values, Organizers & accordion FAQ -->
+        <div style="display: flex; flex-direction: column; gap: 32px;">
+          <div>
+            <h3 class="font-heading" style="text-transform: uppercase; font-size: 1.2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; color: var(--accent-cyan);">Community Values</h3>
+            <ul style="list-style: none; margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <li style="font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">🤝 Absolute Inclusion</strong> Everyone is welcome regardless of year, make, or budget.</li>
+              <li style="font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">🛡️ Safe Meets</strong> Zero tolerance for burnouts, racing, or sideshow actions.</li>
+              <li style="font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">🧸 Giving Back</strong> Raising grants and donating resources to local Valley charities.</li>
+              <li style="font-size: 0.9rem; color: var(--text-secondary);"><strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">🏡 Respect Modesto</strong> Leaving every event venue cleaner than we found it.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-heading" style="text-transform: uppercase; font-size: 1.2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; color: var(--accent-yellow);">Staff & Organizers</h3>
+            <div class="staff-grid">
+              <div class="staff-card"><div class="staff-avatar">AM</div><span class="staff-name">Alex Miller</span><span class="staff-role">VDC Founder</span></div>
+              <div class="staff-card"><div class="staff-avatar">DR</div><span class="staff-name">Daniel Ramirez</span><span class="staff-role">Events Lead</span></div>
+              <div class="staff-card"><div class="staff-avatar">SK</div><span class="staff-name">Sarah Kim</span><span class="staff-role">Media Manager</span></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-heading" style="text-transform: uppercase; font-size: 1.2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; color: var(--accent-orange);">Frequently Asked Questions</h3>
+            <div class="faq-accordion-list">
+              <div class="faq-item">
+                <button class="faq-question-btn">What kind of cars do you allow?</button>
+                <div class="faq-answer-panel"><p>We welcome all cars! Imports, JDM, domestic muscle, lowriders, euro spec, classics, off-road trucks, bikes, and daily build projects. If you have passion, you belong in the garage.</p></div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question-btn">Do events cost anything?</button>
+                <div class="faq-answer-panel"><p>No. Valley Dream Car meets are 100% free to attend for spectators and attendees. For certain large fairground shows, donations or small registration fees may benefit our co-hosted charity drives.</p></div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question-btn">How do you handle reckless drivers?</button>
+                <div class="faq-answer-panel"><p>We operate family-friendly events. We record license plates and report sideshow activity, excessive revving, burnouts, or reckless driving on public access roads directly to law enforcement. Keep it safe.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT TAB -->
+    <section class="section-container" id="contact">
+      <div class="section-header centered">
+        <h2 class="section-title">Get in <span class="text-glow-cyan">Touch</span></h2>
+        <p class="section-subtitle">Ask questions, submit sponsor proposals, or volunteer to work our next show.</p>
+      </div>
+
+      <div class="contact-layout-split">
+        <!-- Left: Form -->
+        <div class="admin-card">
+          <h3 class="admin-card-title">Send Message</h3>
+          <form class="admin-form" id="general-contact-form">
+            <div class="form-group">
+              <label for="contact-name" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Your Name</label>
+              <input type="text" id="contact-name" required placeholder="e.g. John Doe" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none;">
+            </div>
+            
+            <div class="form-group" style="margin-top: 16px;">
+              <label for="contact-email" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Email Address</label>
+              <input type="email" id="contact-email" required placeholder="john@example.com" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none;">
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+              <label for="contact-inquiry" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Inquiry Type</label>
+              <select id="contact-inquiry" style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; outline: none; cursor: pointer;">
+                <option value="general">General Inquiry</option>
+                <option value="sponsor">Sponsorship Proposals</option>
+                <option value="volunteer">Volunteer Applications</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+              <label for="contact-message" style="font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; display: block;">Your Message</label>
+              <textarea id="contact-message" required placeholder="Outline details of your inquiry here..." style="width: 100%; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-light); color: var(--text-primary); border-radius: 4px; min-height: 120px; outline: none; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full-btn" style="margin-top: 20px;">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Right: Channels Info -->
+        <div class="contact-card-sidebar">
+          <div class="contact-sidebar-block">
+            <h4 class="font-heading" style="text-transform: uppercase; font-size: 1rem; color: var(--accent-cyan); margin-bottom: 15px;">Join the Discord</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 20px;">
+              Connect with JDM, lowriders, and muscle car owners in real-time. Chat about builds, schedule private runs, and share photos.
+            </p>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-secondary w-full-btn discord-link-btn" style="border-color: #5865F2; color: #5865F2;">Join Crew Discord</a>
+          </div>
+
+          <div class="contact-sidebar-block">
+            <h4 class="font-heading" style="text-transform: uppercase; font-size: 1rem; color: var(--accent-orange); margin-bottom: 15px;">Social Networks</h4>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
+              <li>📸 Instagram: <a href="https://instagram.com/valleydreamcar" target="_blank" rel="noopener" style="color: var(--accent-orange);">@valleydreamcar</a></li>
+              <li>🎥 TikTok: <a href="#" target="_blank" rel="noopener" style="color: var(--accent-orange);">@valleydreamcar</a></li>
+              <li>🔴 YouTube: <a href="#" target="_blank" rel="noopener" style="color: var(--accent-orange);">@valleydreamcar</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. JOIN DISCORD SECTION -->
+    <section class="join-section active" id="join-crew-section">
+      <div class="join-background-overlay"></div>
+      <div class="join-container">
+        <div class="discord-hero-icon-wrapper" style="margin-bottom: 20px;">
+          <svg viewBox="0 0 127.14 96.36" style="width: 80px; height: 80px; fill: #5865F2; filter: drop-shadow(0 0 15px rgba(88, 101, 242, 0.6)); margin: 0 auto;">
+            <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.86,54.65,1,77.53A105.73,105.73,0,0,0,32,96.36a77.7,77.7,0,0,0,6.63-10.85,68.43,68.43,0,0,1-10.5-5c.89-.65,1.76-1.34,2.58-2a75.58,75.58,0,0,0,72.9,0c.82.71,1.69,1.4,2.58,2a68.43,68.43,0,0,1-10.5,5A77.7,77.7,0,0,0,95.14,86.36a105.73,105.73,0,0,0,31-18.83C129,54.65,122.84,31.58,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/>
+          </svg>
+        </div>
+        <h2 class="join-title">Join The <span class="text-glow-yellow">Crew On Discord</span></h2>
+        <p class="join-desc" style="max-width: 600px; margin: 0 auto 30px auto; color: var(--text-secondary); line-height: 1.6;">
+          Connect with over 1,200 local JDM, Muscle, Euro, Classic, and Lowrider owners. Chat about builds, share photos, schedule cruises, and get notified about meet coordinates first.
+        </p>
+        <a href="https://discord.gg/NwzWMrfEaR" target="_blank" rel="noopener" class="btn btn-primary discord-link-btn" style="background: #5865F2; border-color: #5865F2; padding: 14px 40px; font-size: 1.05rem; box-shadow: 0 0 20px rgba(88, 101, 242, 0.4); margin: 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>Connect To Discord</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo" id="logo-link-footer">
+          <img src="images/logo.png" alt="Valley Dream Car Logo" class="footer-logo-img">
+        </a>
+        <p class="footer-tagline">Since 2015. Organizing the premier car meets and showcases in the Central Valley.</p>
+      </div>
+      
+      <div class="footer-links-grid">
+        <div class="footer-column">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-nav-link" data-tab="home">Home</a></li>
+            <li><a href="#events" class="footer-nav-link" data-tab="events">Events</a></li>
+            <li><a href="#garage" class="footer-nav-link" data-tab="garage">Community Garage</a></li>
+            <li><a href="admin.html" target="_blank" style="color: var(--accent-yellow)">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4 class="footer-heading">Community</h4>
+          <ul class="footer-links">
+            <li><a href="https://instagram.com/valleydreamcar" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="#" class="discord-link-btn" target="_blank" rel="noopener">Discord Server</a></li>
+            <li><a href="#" id="footer-email-link">info@valleydreamcar.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 ValleyDreamCar. Built for the 209. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+
+  <!-- RSVP Modal -->
+  <div class="modal-overlay" id="rsvp-modal-overlay">
+    <div class="modal-card" id="rsvp-modal-card">
+      <button class="modal-close-btn" id="rsvp-modal-close-btn" aria-label="Close Modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      
+      <!-- Form Input state -->
+      <div id="rsvp-form-container">
+        <h2 class="modal-title">Meet <span class="text-glow-cyan" id="rsvp-event-title-span">RSVP</span></h2>
+        <p class="modal-subtitle">Reserve your parking spot. All makes, models, and builds are welcome.</p>
+        
+        <form class="rsvp-form" id="rsvp-event-form">
+          <input type="hidden" id="rsvp-hidden-event-id">
+          <input type="hidden" id="rsvp-hidden-event-name">
+          
+          <div class="form-group">
+            <label for="rsvp-name">Full Name</label>
+            <input type="text" id="rsvp-name" required placeholder="e.g. John Doe">
+          </div>
+          
+          <div class="form-group">
+            <label for="rsvp-email">Email Address</label>
+            <input type="email" id="rsvp-email" required placeholder="e.g. john@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="rsvp-car">Your Ride (Year, Make, Model)</label>
+            <input type="text" id="rsvp-car" required placeholder="e.g. 1994 Mazda RX-7 or Spectating">
+          </div>
+          
+          <div class="form-group">
+            <label for="rsvp-group">Club / Crew Affiliation (Optional)</label>
+            <input type="text" id="rsvp-group" placeholder="e.g. VDC Crew">
+          </div>
+          
+          <button type="submit" class="btn btn-primary w-full-btn">Confirm RSVP Parking</button>
+        </form>
+      </div>
+
+      <!-- Success ticket print state -->
+      <div id="rsvp-success-container" class="rsvp-success-state" style="display: none;">
+        <div class="success-ticket">
+          <div class="ticket-header">
+            <h3>VALLEY DREAMCAR</h3>
+            <span class="ticket-tag">VIP ENTRY</span>
+          </div>
+          <div class="ticket-body">
+            <p class="ticket-event-label">EVENT</p>
+            <p class="ticket-event-name" id="ticket-event-name-val">Graffiti USA Museum Meet</p>
+            
+            <div class="ticket-row">
+              <div>
+                <p class="ticket-sublabel">ATTENDEE</p>
+                <p class="ticket-subvalue" id="ticket-attendee-val">John Doe</p>
+              </div>
+              <div>
+                <p class="ticket-sublabel">RIDE</p>
+                <p class="ticket-subvalue" id="ticket-ride-val">1994 Mazda RX-7</p>
+              </div>
+            </div>
+            
+            <div class="ticket-barcode">
+              <div class="barcode-line"></div>
+              <div class="barcode-line"></div>
+              <div class="barcode-line"></div>
+              <div class="barcode-line"></div>
+              <div class="barcode-line"></div>
+              <div class="barcode-line"></div>
+              <div class="barcode-line"></div>
+              <div class="barcode-line"></div>
+              <div class="barcode-line"></div>
+            </div>
+            <p style="text-align: center; font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 2px; margin-top: 4px; color: var(--text-primary);" id="ticket-barcode-id">TKT-000000</p>
+          </div>
+          <div class="ticket-footer">
+            <p>Show this barcode at the roll-in gate. Welcome.</p>
+          </div>
+        </div>
+        <button class="btn btn-secondary w-full-btn close-rsvp-success-btn" id="close-rsvp-success-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Members Car Details Modal -->
+  <div class="modal-overlay" id="car-modal-overlay">
+    <div class="modal-card car-detail-card" id="car-modal-card">
+      <button class="modal-close-btn" id="car-modal-close-btn" aria-label="Close Modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      
+      <div class="car-modal-content">
+        <div class="car-modal-image-col">
+          <img src="" alt="" id="modal-car-image" class="modal-car-img">
+        </div>
+        <div class="car-modal-info-col">
+          <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+            <span class="modal-car-category" id="modal-car-category-tag">JDM</span>
+            <span class="car-status-tag" id="modal-car-status-val">Active</span>
+          </div>
+          <h2 class="modal-car-title" id="modal-car-title-val">Skyline GT-R</h2>
+          <span class="modal-car-owner" id="modal-car-owner-val">Owner: @owner</span>
+          
+          <hr class="modal-divider">
+          
+          <p class="modal-spec-desc" id="modal-car-desc" style="margin-bottom: 20px; line-height: 1.5; color: var(--text-secondary);">Description...</p>
+
+          <h3 class="modal-specs-title">Modifications List</h3>
+          <ul id="modal-car-mods-ul" style="list-style: none; margin-bottom: 20px;">
+            <!-- Dynamic list -->
+          </ul>
+
+          <div id="modal-awards-section" style="display: none; background: rgba(255, 158, 0, 0.05); border: 1px solid rgba(255, 158, 0, 0.2); padding: 12px; border-radius: 4px; margin-bottom: 20px;">
+            <strong style="color: var(--accent-yellow); font-family: var(--font-heading); font-size: 0.8rem; text-transform: uppercase;">🏆 Awards Won</strong>
+            <p id="modal-car-awards-val" style="font-size: 0.85rem; color: var(--text-primary); margin-top: 4px;"></p>
+          </div>
+
+          <div class="spn-detail-footer">
+            <a href="#" target="_blank" rel="noopener" class="btn btn-card w-full-btn" id="modal-car-instagram-link">Follow Instagram</a>
+          </div>
+
+          <div class="upload-thumbnails-grid" id="modal-car-gallery-grid" style="display: none; margin-top: 24px;">
+            <!-- Photos list -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Reading Modal -->
+  <div class="modal-overlay" id="announcement-modal-overlay">
+    <div class="modal-card" style="max-width: 600px;">
+      <button class="modal-close-btn" id="announcement-modal-close-btn" aria-label="Close Modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="close-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      
+      <div style="padding: 10px;">
+        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px;">
+          <span class="announcement-type-badge" id="modal-ann-type">Update</span>
+          <span style="font-size: 0.8rem; color: var(--text-secondary);" id="modal-ann-date">Date</span>
+        </div>
+        <h2 class="modal-title" id="modal-ann-title" style="text-align: left; margin-bottom: 20px; font-size: 1.8rem; line-height: 1.3;">Announcement Title</h2>
+        <p id="modal-ann-body" style="color: var(--text-secondary); line-height: 1.7; font-size: 1rem; white-space: pre-wrap;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox-overlay" id="gallery-lightbox-overlay">
+    <button class="lightbox-nav-btn prev" id="lightbox-prev-btn" aria-label="Previous image">&lt;</button>
+    <button class="lightbox-nav-btn next" id="lightbox-next-btn" aria-label="Next image">&gt;</button>
+    
+    <div class="lightbox-card">
+      <button class="modal-close-btn" id="lightbox-close-btn" style="position: absolute; top: -40px; right: 0; color: white;" aria-label="Close Lightbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="close-icon" style="width: 28px; height: 28px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      
+      <div class="lightbox-image-wrapper">
+        <img src="" alt="" class="lightbox-img" id="lightbox-image">
+      </div>
+      
+      <div class="lightbox-info">
+        <h3 class="lightbox-caption" id="lightbox-caption">Photo Caption</h3>
+        <span class="lightbox-tag-stamp" id="lightbox-tag">Tag: Event</span>
+        
+        <div class="lightbox-download-action">
+          <a href="" download="" class="btn btn-secondary" id="lightbox-download-btn" style="padding: 8px 20px; font-size: 0.8rem;">Download High-Res</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Javascript files -->
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
